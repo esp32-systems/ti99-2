@@ -451,7 +451,7 @@ def Main():
   reset                         turn it off and on
   boot [key]                    the same, and go past the title and choose this : 1 is BASIC
   cartridge, disk1 to disk4, tape [name | -]
-                                what is in, or change it (- takes it out). A cartridge needs a reset
+                                what is in, or change it (- takes it out). A cartridge restarts it
   set <what> [n]                a setting, or change it : 32k fasttape videochip. videochip is 0 as it
                                 was made, 1 the one with a bit map
   text                          what is written on the screen
