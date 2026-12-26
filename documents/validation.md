@@ -25,3 +25,18 @@ The second is because MAME's `DIV` is quicker than TI's data manual says. About 
 - A cartridge of our own, as no real one was found.
 - The bit map, by a program of our own.
 - The menu, the settings and the debugger, by looking at pictures of them.
+
+## On the board
+
+On an Olimex ESP32-P4-PC, with pictures looked at : the title, BASIC, a program saved and loaded on a directory of the SD card and on a tape made from the menu, the menu, and the debugger.
+
+| | |
+| --- | --- |
+| Pictures a second | 60.0, and all of them drawn |
+| The first core, running the TI | 20% |
+| The second core, drawing | About 2.5% |
+| Flat out | 5.4 times real speed, 323 pictures a second |
+| Turbo | The TMS9995 is 5 times as fast, 13.4MHz |
+| Memory left on the chip | 289K |
+
+No keyboard or USB stick was plugged into it for this : keys came from `control.py`. Disk images, a cartridge and the bit map were only tried on the PC.

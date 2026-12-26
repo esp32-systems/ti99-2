@@ -12,4 +12,4 @@ What there is to do, in order. Each is ticked as it is done.
 - [x] The menu, the settings, the debugger and `control.py`
 - [x] Tests, and the documents
 - [x] The Windows version
-- [ ] The board
+- [x] The board
