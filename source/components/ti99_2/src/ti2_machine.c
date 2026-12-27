@@ -90,6 +90,9 @@ void MCHAdjustTurbo(int taken,int most) {
 }
 
 void KEEPINRAM(MCHRunFrame)(bool draw) {
+    #ifdef CPU_DEBUGGER
+    DBGNewFrame();
+    #endif
     if (!isStarted) return;
     const uint64_t before = tms9995.totalCycles;
     const int wanted = turbo ? turboRate : 1;
