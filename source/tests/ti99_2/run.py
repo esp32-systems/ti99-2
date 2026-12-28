@@ -71,7 +71,7 @@ def Machine(work,code,banks = (bytes(0x2000),bytes(0x2000))):                   
     data = Assemble(work,PRELUDE + code + "\nStop    jmp     Stop")
     if len(data) > 0x1C00: sys.exit("That program is too long")
     data = (data.ljust(0x1C00,b"\0") + SHAPES).ljust(0x4000,b"\0")
-    folder = os.path.join(work,"roms/ti99-2")
+    folder = os.path.join(work,"ti99-2/system")
     os.makedirs(folder,exist_ok = True)
     for name,d in zip(NAMES,(data[:0x2000],data[0x2000:],*banks)): open(os.path.join(folder,name),"wb").write(d)
 
@@ -290,12 +290,12 @@ if __name__ == "__main__":
     os.environ.update(SDL_VIDEODRIVER = "dummy",SDL_AUDIODRIVER = "dummy")
     subprocess.run(["make","-s","-C",os.path.join(SOURCE,"scripts/as9995")],check = True)
     parts = [ CPU,Memory,Hold,Clock,Picture,Keyboard ]
-    if all(os.path.exists(os.path.join(BUILD,"roms/ti99-2",n)) for n in NAMES): parts += [ BASIC,Cartridges,BASICDisks,BASICTapes ]
+    if all(os.path.exists(os.path.join(BUILD,"ti99-2/system",n)) for n in NAMES): parts += [ BASIC,Cartridges,BASICDisks,BASICTapes ]
     else: print("TI's ROMs aren't there : BASIC's tests are left out")
     for part in parts:
         if len(sys.argv) > 1 and part.__name__ not in sys.argv[1:]: continue
         with tempfile.TemporaryDirectory(dir = os.environ.get("TESTDIR")) as work:
-            if part.__name__ in ("BASIC","Cartridges","BASICDisks","BASICTapes"): shutil.copytree(os.path.join(BUILD,"roms/ti99-2"),os.path.join(work,"roms/ti99-2"))
+            if part.__name__ in ("BASIC","Cartridges","BASICDisks","BASICTapes"): shutil.copytree(os.path.join(BUILD,"ti99-2/system"),os.path.join(work,"ti99-2/system"))
             part(work)
     print("{0} wrong".format(wrong))
     sys.exit(wrong != 0)
