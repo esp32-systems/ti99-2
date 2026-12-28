@@ -95,3 +95,7 @@ TI planned another video chip, the CF40052, with a picture of 256 x 192 dots. "V
 ```
 control.py shot   save the display, as shot.png
 ```
+
+## The launcher
+
+On a board with the launcher, which keeps several systems in its flash, **Shift-Pause goes to the launcher's menu**. The machine is stopped at once, as when the board is reset. Without the launcher it does nothing.
