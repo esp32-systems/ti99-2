@@ -27,8 +27,8 @@
 #define DIRECTORY       "/"
 #define FILE_NAME       "/ti99_2.cfg"
 #else
-#define DIRECTORY       "/ti99_2"
-#define FILE_NAME       "/ti99_2/ti99_2.cfg" // The rest of the card is for other things.
+#define DIRECTORY       "/ti99-2"
+#define FILE_NAME       "/ti99-2/ti99_2.cfg" // The rest of the card is for other things.
 #endif
 #define FILE_SIZE       (2048)                                                      // The most that is read
 
@@ -66,7 +66,7 @@ static void _File(const char *what,const char *name) {
  * @brief      Read the settings, if there are any. The storage must have been started. Without any, each drive is a directory.
  */
 void SETLoad(void) {
-    static const char *usual[DRIVES] = { "/ti99_2/dsk1","/ti99_2/dsk2","/ti99_2/dsk3","/ti99_2/dsk4" };
+    static const char *usual[DRIVES] = { "/ti99-2/dsk1","/ti99-2/dsk2","/ti99-2/dsk3","/ti99-2/dsk4" };
     for (int i = 0;i < DRIVES;i++) DRVInsert(i + 1,usual[i]);
     char data[FILE_SIZE+1];
     int32_t h = STGIsAvailable() ? FSOpenMode(FILE_NAME,FSMODE_READ) : -1;

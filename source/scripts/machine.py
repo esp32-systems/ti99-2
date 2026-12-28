@@ -19,14 +19,14 @@ from control import *
 
 NAME = "the TI-99/2"
 GREETING = "TI99CONTROL"
-ROMS = "ti99_2"
+ROMS = "ti99-2"
 HAS = "cart try turbo network profile regs load type screen"
 FRAME_RATE = 60   # For typing's time
 REGISTERS = [ "PC","WP","ST" ] + [ "R{0}".format(n) for n in range(16) ]
 REGISTER_ROW = [3,8,8]
 FLAGS = ("ST","LAECVPX         ")
 CART_WORD = "CARTRIDGE"
-START_DIRECTORY = "/ti99_2"
+START_DIRECTORY = "/ti99-2"
 LOAD_AT = None
 TYPING = (10,80)
 

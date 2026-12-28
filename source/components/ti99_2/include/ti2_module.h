@@ -18,7 +18,7 @@
 #include <stdbool.h>
 #include "tms9995_module.h"
 
-#define MCH_NAME            "ti99_2"                                                // Its directories on the storage
+#define MCH_NAME            "ti99-2"                                                // Its directories on the storage
 #define MCH_MAX_SPEED       (16)
 #define MCH_CLOCK           (2684659)                                               // The CPU's, a quarter of the crystal's. All times here are in it
 #define MCH_LINE            (171)                                                   // A line : 342 of the video chip's dots, which are twice as fast
