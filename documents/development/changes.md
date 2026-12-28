@@ -1,6 +1,6 @@
 # Changes
 
-## Not released yet
+## 28th December 2026 : version 1.2
 
 - **On the SD card, everything is in `/ti99-2`** : the ROMs in `/ti99-2/system`, which were in `/roms`. It was `/ti99_2` for the rest. Move yours, or it won't find them.
 
