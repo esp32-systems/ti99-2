@@ -4,11 +4,11 @@ The TI-99/2 needs its own ROMs, which are four files. They aren't in the reposit
 
 ## Where they go
 
-**`/ti99-2/system/` on the SD card**. Make the two directories, and put them there.
+**`/systems/roms/ti99-2/` on the SD card**. Make the two directories, and put them there.
 
 - If any are missing, the display lists them, and it starts by itself when they are all there.
 - Or send them from the PC to a board that is running, even one that is waiting for them : `python3 source/scripts/control.py roms`.
-- **On the PC** the "SD card" is the `-storage` directory, so it is `ti99-2/system/` in that. If it isn't there, `build/roms/ti99-2/`, beside the program, is looked in.
+- **On the PC** the "SD card" is the `-storage` directory, so it is `systems/roms/ti99-2/` in that. If it isn't there, `build/roms/ti99-2/`, beside the program, is looked in.
 
 ## Which
 
