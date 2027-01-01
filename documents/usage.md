@@ -13,6 +13,8 @@ It needs a C compiler, CMake and SDL3. `build/ti99_2 --help` lists the options.
 
 | | |
 | --- | --- |
+| `<file>` | Start this file, from anywhere on the PC. It can be before or after the options |
+| `-start <file>` | Start one that is on the storage |
 | `-disk1 <path>` to `-disk4` | A disk, or a directory, on the storage |
 | `-tape <path>` | A tape on the storage |
 | `-cartridge <path>` | A cartridge's ROM on the storage |

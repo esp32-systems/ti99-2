@@ -29,7 +29,7 @@
 
 bool SERListen(int port);
 bool SERListenUart(int port);
-void SYSSetArguments(int argc,char *argv[]);                                        // For COMArgument()                                                           // -control : the serial link is TCP
+bool SYSSetArguments(int argc,char *argv[]);                                        // For COMArgument(). In the shared common/runtime
 void SYSOpen(bool headless);
 int SYSPollUpdate(void);
 void SYSClose(void);
