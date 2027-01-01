@@ -27,8 +27,8 @@
 #define DIRECTORY       "/"
 #define FILE_NAME       "/ti99_2.cfg"
 #else
-#define DIRECTORY       "/ti99-2"
-#define FILE_NAME       "/ti99-2/ti99_2.cfg" // The rest of the card is for other things.
+#define DIRECTORY       "/software/ti99-2"
+#define FILE_NAME       "/software/ti99-2/ti99_2.cfg"                               // The rest of the card is for other things.
 #endif
 #define FILE_SIZE       (2048)                                                      // The most that is read
 
@@ -66,7 +66,7 @@ static void _File(const char *what,const char *name) {
  * @brief      Read the settings, if there are any. The storage must have been started. Without any, each drive is a directory.
  */
 void SETLoad(void) {
-    static const char *usual[DRIVES] = { "/ti99-2/dsk1","/ti99-2/dsk2","/ti99-2/dsk3","/ti99-2/dsk4" };
+    static const char *usual[DRIVES] = { "/software/ti99-2/dsk1","/software/ti99-2/dsk2","/software/ti99-2/dsk3","/software/ti99-2/dsk4" };
     for (int i = 0;i < DRIVES;i++) DRVInsert(i + 1,usual[i]);
     char data[FILE_SIZE+1];
     int32_t h = STGIsAvailable() ? FSOpenMode(FILE_NAME,FSMODE_READ) : -1;
@@ -98,7 +98,7 @@ bool SETSave(void) {
     if (CRTWhere()[0] != '\0') size += snprintf(data + size,sizeof(data) - size,"cartridge %s\n",CRTWhere());
     if (TAPWhere()[0] != '\0') size += snprintf(data + size,sizeof(data) - size,"tape %s\n",TAPWhere());
     if (size >= (int)sizeof(data)) return false;
-    if (STGIsAvailable()) FSCreateDirectory(DIRECTORY);                             // A new card hasn't got it.
+    if (STGIsAvailable()) FSCreateDirectory("/software"),FSCreateDirectory(DIRECTORY); // A new card hasn't got it.
     int32_t h = STGIsAvailable() ? FSOpenMode(FILE_NAME,FSMODE_WRITE | FSMODE_CREATE) : -1;
     if (h < 0) return false;
     bool ok = FSWrite(h,data,size) == size;

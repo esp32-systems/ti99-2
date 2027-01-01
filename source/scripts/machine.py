@@ -26,7 +26,7 @@ REGISTERS = [ "PC","WP","ST" ] + [ "R{0}".format(n) for n in range(16) ]
 REGISTER_ROW = [3,8,8]
 FLAGS = ("ST","LAECVPX         ")
 CART_WORD = "CARTRIDGE"
-START_DIRECTORY = "/ti99-2"
+START_DIRECTORY = "/software/ti99-2"
 LOAD_AT = None
 TYPING = (10,80)
 

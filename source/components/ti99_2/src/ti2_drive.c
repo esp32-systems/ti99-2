@@ -154,7 +154,7 @@ static bool _Path(int drive,const uint8_t *name,int length,char *path) {
 //
 static void _MakeDirectory(int drive) {
     if (isImage[drive]) return;
-    FSCreateDirectory("/" MCH_NAME);
+    FSCreateDirectory("/software");FSCreateDirectory("/software/" MCH_NAME);
     FSCreateDirectory(where[drive]);
 }
 

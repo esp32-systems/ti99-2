@@ -70,7 +70,7 @@ Letters, numbers and signs give what is on your own keyboard. There are no small
 
 ## The menu
 
-Arrow keys move and change, and RETURN chooses. What you choose is kept in `ti99_2.cfg`, which is in `/ti99-2` on the board. In a list, a letter goes to the next name that starts with it.
+Arrow keys move and change, and RETURN chooses. What you choose is kept in `ti99_2.cfg`, which is in `/software/ti99-2` on the board. In a list, a letter goes to the next name that starts with it.
 
 - **Drive 1** to **4**, **Tape** and **New tape** : `files.md`.
 - **Cartridge** restarts it. No real ones are known to have been kept.
