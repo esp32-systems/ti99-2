@@ -6,4 +6,4 @@
 - `source/ti99_2/main.c` has the options and the main loop, `input.c` the special keys, `menu.c` the menu, and `settings.c` what is kept.
 - `control` answers `scripts/control.py`, by USB or by TCP.
 - `scripts/as9995` is the assembler, from `ti99-8`. The tests use it.
-- A new library part goes in both `source/components/CMakeLists.txt` and `source/runtime/CMakeLists.txt`.
+- A new library part goes in `source/components/parts.cmake`, for the board and the PC.
