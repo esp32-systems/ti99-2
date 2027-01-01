@@ -66,7 +66,7 @@ endif()
 
 include_directories(${LIBDIR}/include)
 foreach(part common display usb keyboard hid storage roms archive network tms9995 ti99_2 control)
-    if (EXISTS ${LIBDIR}/${part})
+    if (EXISTS ${LIBDIR}/${part}/src)
         include_directories(${LIBDIR}/${part}/include)
     elseif (EXISTS ${SHARED_DIR}/${part})
         include_directories(${SHARED_DIR}/${part}/include)
@@ -122,8 +122,8 @@ file(GLOB_RECURSE SHARED_LIB
     "${SHARED_DIR}/keyboard/src/*.c"
     "${SHARED_DIR}/hid/src/*.c"
     "${SHARED_DIR}/roms/src/*.c"
-    "${LIBDIR}/archive/src/*.c"
-    "${LIBDIR}/tms9995/src/*.c"
+    "${SHARED_DIR}/archive/src/*.c"
+    "${PARTS_DIR}/tms9995/src/*.c"
     "${LIBDIR}/ti99_2/src/*.c"
     "${LIBDIR}/control/src/*.c"
     "${SHARED_DIR}/network/src/network.c")

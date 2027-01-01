@@ -78,7 +78,7 @@ def Machine(work,code,banks = (bytes(0x2000),bytes(0x2000))):                   
 def Words(dump,at,count = 1): return struct.unpack(">{0}H".format(count),dump[at:at + count * 2])
 
 def CPU(work):
-    r = subprocess.run(["make","-s","-C",os.path.join(SOURCE,"components/tms9995/test")],stdout = subprocess.PIPE,stderr = subprocess.STDOUT)
+    r = subprocess.run(["make","-s","-C",os.path.join(SOURCE,"shared/parts/tms9995/test")],stdout = subprocess.PIPE,stderr = subprocess.STDOUT)
     Check("The TMS9995 : " + r.stdout.decode().strip().split("\n")[-1],r.returncode == 0,r.stdout.decode()[-300:])
 
 def Memory(work):
